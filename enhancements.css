@@ -396,14 +396,15 @@ body:has(dialog[open]) { overflow: hidden; }
 .hero-tilt-a { top: 4%; transform: rotate(-4.5deg); }
 .hero-tilt-b { bottom: 2%; transform: rotate(2.8deg); }
 .mq-track { display: flex; width: max-content; will-change: transform; }
-.mq-left { animation: mq-left 50s linear infinite; }
-.mq-right { animation: mq-right 60s linear infinite; }
+.mq-left { animation: mq-left 100s linear infinite; }
+.mq-right { animation: mq-right 120s linear infinite; }
 .mq-group { display: flex; flex: 0 0 auto; align-items: center; gap: clamp(26px, 4vw, 64px); padding-right: clamp(26px, 4vw, 64px); }
 .mq-word { background: linear-gradient(180deg, #ffffff 0%, #c4e5ff 42%, #6db6ff 100%); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; filter: drop-shadow(0 4px 28px rgba(0,0,0,.5)); font-family: var(--font-display); font-size: clamp(56px, 9.5vw, 148px); font-weight: 800; letter-spacing: -.045em; line-height: 1; padding-block: .1em .06em; text-transform: uppercase; white-space: nowrap; }
 .mq-logo { width: auto; height: clamp(40px, 6.4vw, 96px); flex: 0 0 auto; opacity: .95; filter: drop-shadow(0 4px 22px rgba(0,0,0,.45)); }
 .hero-tilt-b .mq-group { gap: clamp(14px, 1.6vw, 24px); padding-right: clamp(14px, 1.6vw, 24px); padding-block: 10px; }
 .mq-pill { flex: 0 0 auto; padding: .55em 1.4em; border: 1.5px solid rgba(255,255,255,.8); border-radius: 999px; background: rgba(5,13,24,.3); color: #fff; font: 700 clamp(16px, 1.9vw, 28px)/1 var(--font-display); letter-spacing: -.01em; white-space: nowrap; backdrop-filter: blur(4px); }
 .mq-pill:nth-child(even) { color: rgba(255,255,255,.6); border-color: rgba(255,255,255,.4); }
+/* A faixa tem 4 grupos iguais e anda metade (2 grupos): o recomeço é invisível e cobre telas de até 4K. */
 @keyframes mq-left { to { transform: translateX(-50%); } }
 @keyframes mq-right { from { transform: translateX(-50%); } to { transform: translateX(0); } }
 @media (max-width: 900px) {
