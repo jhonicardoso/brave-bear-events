@@ -443,7 +443,7 @@ test("voltar ao topo sobe até o início e o TikTok está no rodapé", async ({
   page,
 }) => {
   await page.goto("/");
-  await page.getByRole("button", { name: "Recusar" }).click();
+  await page.getByRole("button", { name: "Rejeitar" }).click();
   await expect(
     page.locator('.footer-clean-social a[href*="tiktok.com/@bravebearbrasil"]'),
   ).toBeAttached();
