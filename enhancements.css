@@ -457,7 +457,7 @@ body:has(dialog[open]) { overflow: hidden; }
 .social-card-featured { grid-column: 1 / -1; color: #fff; border-color: transparent; background: linear-gradient(135deg, #0c2340, #10345c); }
 .social-card-featured:hover { border-color: #38c7f4; }
 .social-mark { color: #38c7f4; font: 800 64px/.6 var(--font-display); }
-.social-card blockquote { margin: 0; font-size: 17px; line-height: 1.65; }
+.social-card blockquote { margin: 0; white-space: pre-line; font-size: 17px; line-height: 1.65; }
 .social-card-featured blockquote { font: 600 clamp(20px, 2.2vw, 26px)/1.45 var(--font-display); letter-spacing: -.01em; }
 .social-card figcaption { display: flex; align-items: center; gap: 14px; }
 .social-avatar { display: grid; flex: none; width: 44px; height: 44px; place-items: center; border-radius: 50%; color: #04101f; background: #38c7f4; font: 800 14px var(--font-display); }
