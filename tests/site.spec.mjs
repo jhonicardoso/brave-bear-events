@@ -488,26 +488,19 @@ test("catálogo: nove categorias com imagens distintas", async ({ page }) => {
   await expect(cards).toHaveCount(9);
 });
 
-test("prova social exibe os seis cartões e permite ampliá-los", async ({
-  page,
-}) => {
+test("prova social exibe somente avaliações do Google Maps em texto", async ({ page }) => {
   await page.goto("/");
   const section = page.locator("#depoimentos");
   await expect(section).toBeVisible();
-  await expect(
-    section.locator(".reviews-track:not(.is-clone) img"),
-  ).toHaveCount(6);
-  await section
-    .getByRole("link", { name: "Ampliar depoimento 1 de 6" })
-    .click();
-  const dialog = page.getByRole("dialog", { name: "Depoimento 1 de 6" });
-  await expect(dialog).toBeVisible();
-  await expect(dialog.getByRole("img")).toHaveJSProperty("naturalWidth", 960);
-  await page.keyboard.press("Escape");
-  await expect(dialog).toBeHidden();
+  const cards = section.locator(".reviews-track:not(.is-clone) .google-review-text");
+  await expect(cards).toHaveCount(15);
+  await expect(section.locator(".reviews-track img")).toHaveCount(0);
+  await expect(cards.first()).toContainText("Diego Rafael");
+  await expect(cards.first()).toContainText("★★★★★");
+  await expect(section.getByRole("link", { name: "Ver avaliações originais" })).toHaveAttribute("href", "https://maps.app.goo.gl/sMRDtWPNY2YxyPgKA");
 });
 
-test("prova social rola sozinha, pausa e permite ampliar um cartão em movimento", async ({
+test("prova social rola sozinha e permite pausar e retomar", async ({
   page,
 }, testInfo) => {
   test.skip(
@@ -546,15 +539,8 @@ test("prova social rola sozinha, pausa e permite ampliar um cartão em movimento
   await toggle.click();
   await expect(rail).not.toHaveClass(/is-paused/);
 
-  // Os cartões da segunda lista também abrem o zoom.
-  await section
-    .locator(".reviews-track.is-clone a")
-    .first()
-    .click({ force: true });
-  await expect(page.getByRole("dialog", { name: /Depoimento/ })).toBeVisible();
-  await expect(rail).toHaveClass(/is-paused/);
-  await page.keyboard.press("Escape");
-  await expect(rail).not.toHaveClass(/is-paused/);
+  await expect(section.locator(".reviews-track.is-clone .google-review-text")).toHaveCount(15);
+
 });
 
 test("prova social com movimento reduzido usa rolagem manual com setas", async ({
