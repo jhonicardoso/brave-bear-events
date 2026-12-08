@@ -500,7 +500,10 @@ body:has(dialog[open]) { overflow: hidden; }
 .hero-bands { position: absolute; z-index: 1; right: 0; bottom: 0; left: 0; height: var(--bands-h); pointer-events: none; }
 .hero-tilt { position: absolute; left: -12%; width: 124%; overflow: hidden; }
 .hero-tilt-a { top: 4%; transform: rotate(-4.5deg); }
-.hero-tilt-b { bottom: 2%; transform: rotate(2.8deg); }
+.hero-tilt-b { bottom: var(--tilt-drop); transform: rotate(2.8deg); }
+/* A faixa inclinada desce em direção à borda direita: reserva essa queda para não cortar as etiquetas. */
+.hero { --tilt-drop: 2.5vw; padding-bottom: calc(var(--bands-h) + var(--tilt-drop)); }
+.hero-bands { height: calc(var(--bands-h) + var(--tilt-drop)); }
 .mq-track { display: flex; width: max-content; }
 /* Cada grupo anda a própria largura (-100%): o recomeço é idêntico à posição inicial, sem emenda,
    e a camada animada tem o tamanho de um grupo (não da faixa inteira), o que evita corte em celulares. */
@@ -524,7 +527,8 @@ body:has(dialog[open]) { overflow: hidden; }
   .hero .hero-actions { width: 100%; }
   .hero .button { flex: 1 1 0; min-width: 0; }
   .hero-tilt-a { top: 8%; transform: rotate(-5.5deg); }
-  .hero-tilt-b { bottom: 3%; transform: rotate(3.4deg); }
+  .hero { --tilt-drop: 3.1vw; }
+  .hero-tilt-b { transform: rotate(3.4deg); }
 }
 @media (prefers-reduced-motion: reduce) {
   .hero-slide { animation: none; transform: none; }
