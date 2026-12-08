@@ -318,13 +318,14 @@ const socialItems = Array.isArray(window.BRAVE_DEPOIMENTOS)
   ? window.BRAVE_DEPOIMENTOS.filter((item) => item?.quote && item?.name)
   : [];
 if (socialSection && socialGrid && socialItems.length) {
-  for (const [index, item] of socialItems.entries()) {
+  for (const item of socialItems) {
     const card = document.createElement("figure");
-    card.className = `social-card${index === 0 ? " social-card-featured" : ""}`;
-    const mark = document.createElement("span");
-    mark.className = "social-mark";
-    mark.setAttribute("aria-hidden", "true");
-    mark.textContent = "“";
+    card.className = "social-card";
+    const stars = document.createElement("span");
+    stars.className = "social-stars";
+    stars.setAttribute("role", "img");
+    stars.setAttribute("aria-label", "5 de 5 estrelas");
+    stars.textContent = "★★★★★";
     const quote = document.createElement("blockquote");
     quote.textContent = item.quote;
     const caption = document.createElement("figcaption");
@@ -359,8 +360,97 @@ if (socialSection && socialGrid && socialItems.length) {
       source.textContent = item.source;
       caption.append(source);
     }
-    card.append(mark, quote, caption);
+    card.append(caption, stars, quote);
     socialGrid.append(card);
   }
   socialSection.hidden = false;
+  initSocialCarousel(socialSection, socialGrid);
+}
+
+// Carrossel das avaliações: passa sozinho e para enquanto o visitante lê.
+function initSocialCarousel(section, track) {
+  const toggle = section.querySelector(".social-toggle");
+  const bar = section.querySelector(".social-progress span");
+  const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+  let userPaused = false;
+  let hovering = false;
+  let onScreen = false;
+  let holdUntil = 0;
+
+  // "Ler mais" apenas nos textos que não cabem no cartão.
+  for (const card of track.querySelectorAll(".social-card")) {
+    const quote = card.querySelector("blockquote");
+    if (quote.scrollHeight <= quote.clientHeight + 2) continue;
+    const more = document.createElement("button");
+    more.type = "button";
+    more.className = "social-more";
+    more.textContent = "Ler mais";
+    more.setAttribute("aria-expanded", "false");
+    more.addEventListener("click", () => {
+      const open = card.classList.toggle("is-open");
+      more.textContent = open ? "Ler menos" : "Ler mais";
+      more.setAttribute("aria-expanded", String(open));
+    });
+    card.append(more);
+  }
+
+  const atEnd = () =>
+    track.scrollLeft + track.clientWidth >= track.scrollWidth - 4;
+  const move = (direction) => {
+    const card = track.querySelector(".social-card");
+    const step =
+      card.offsetWidth + Number.parseFloat(getComputedStyle(track).columnGap);
+    const behavior = reducedMotion.matches ? "auto" : "smooth";
+    if (direction > 0 && atEnd()) track.scrollTo({ left: 0, behavior });
+    else if (direction < 0 && track.scrollLeft <= 4)
+      track.scrollTo({ left: track.scrollWidth, behavior });
+    else track.scrollBy({ left: direction * step, behavior });
+  };
+  const progress = () => {
+    const shown = (track.scrollLeft + track.clientWidth) / track.scrollWidth;
+    bar.style.transform = `scaleX(${Math.min(1, shown || 0)})`;
+  };
+
+  for (const button of section.querySelectorAll("[data-social-step]"))
+    button.addEventListener("click", () => {
+      holdUntil = Date.now() + 8000;
+      move(Number(button.dataset.socialStep));
+    });
+  toggle.hidden = reducedMotion.matches;
+  toggle.addEventListener("click", () => {
+    userPaused = !userPaused;
+    toggle.setAttribute("aria-pressed", String(userPaused));
+    toggle.setAttribute(
+      "aria-label",
+      userPaused
+        ? "Retomar a passagem automática das avaliações"
+        : "Pausar a passagem automática das avaliações",
+    );
+  });
+  track.addEventListener("pointerenter", (event) => {
+    hovering = event.pointerType === "mouse";
+  });
+  track.addEventListener("pointerleave", () => {
+    hovering = false;
+  });
+  track.addEventListener("pointerdown", () => {
+    holdUntil = Date.now() + 10000;
+  });
+  track.addEventListener("scroll", progress, { passive: true });
+  new ResizeObserver(progress).observe(track);
+  new IntersectionObserver(([entry]) => {
+    onScreen = entry.isIntersecting;
+  }).observe(track);
+
+  setInterval(() => {
+    const busy =
+      userPaused ||
+      hovering ||
+      !onScreen ||
+      reducedMotion.matches ||
+      Date.now() < holdUntil ||
+      section.querySelector(".social-card.is-open") ||
+      track.contains(document.activeElement);
+    if (!busy) move(1);
+  }, 4500);
 }
