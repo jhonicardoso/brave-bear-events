@@ -104,7 +104,7 @@
     ]
   }
   </script>
-  <link rel="stylesheet" href="enhancements.css?v=20261208-fotos">
+  <link rel="stylesheet" href="enhancements.css?v=20261208-carrossel">
   <link rel="stylesheet" href="galeria.css?v=20261128-controles">
   <script src="analytics.js" defer></script>
   <script src="enhancements.js" defer></script>
@@ -339,9 +339,20 @@
       <div class="wrap">
         <div class="social-head">
           <div><p class="eyebrow eyebrow-dark"><span class="eyebrow-line"></span> PROVA SOCIAL</p><h2 id="testimonials-title">Quem fala da <span>Brave Bear.</span></h2></div>
-          <p>Avaliações reais de clientes e parceiros que já contaram com a nossa equipe, publicadas no Google.</p>
+          <a class="social-score" href="https://www.google.com/maps?cid=14047647891964462613" target="_blank" rel="noopener">
+            <strong>5,0</strong>
+            <span><span class="social-stars" aria-hidden="true">★★★★★</span><small>17 avaliações no Google <span aria-hidden="true">↗</span></small></span>
+          </a>
         </div>
-        <div class="social-grid" id="social-grid"></div>
+        <div class="social-carousel">
+          <div class="social-grid" id="social-grid" tabindex="0" role="region" aria-label="Avaliações de clientes"></div>
+          <div class="social-progress" aria-hidden="true"><span></span></div>
+          <div class="gallery-controls social-controls">
+            <button type="button" class="gallery-btn" data-social-step="-1" aria-label="Avaliação anterior">←</button>
+            <button type="button" class="gallery-btn social-toggle" aria-pressed="false" aria-label="Pausar a passagem automática das avaliações"><span class="gallery-icon" aria-hidden="true"></span></button>
+            <button type="button" class="gallery-btn" data-social-step="1" aria-label="Próxima avaliação">→</button>
+          </div>
+        </div>
         <div class="social-foot"><span>Quer contar a sua experiência? Fale com a gente.</span><a class="button button-ghost-dark" href="contato.html">Falar com a equipe <span aria-hidden="true">↗</span></a></div>
       </div>
     </section>
@@ -469,7 +480,7 @@
   <script src="depoimentos-data.js?v=20261208-fotos" defer></script>
   <script src="galeria-faixa.js?v=20261128-faixa" defer></script>
   <script src="catalog-data.js?v=20261116-premium-hd" defer></script>
-  <script src="script.js?v=20261208-fotos" defer></script>
+  <script src="script.js?v=20261208-carrossel" defer></script>
   <script src="https://atendimento.bravebear.com.br/widget.js" data-bottom="92" data-bottom-mobile="135" defer></script>
 
 </body>
