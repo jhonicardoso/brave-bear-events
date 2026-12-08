@@ -337,6 +337,16 @@ if (socialSection && socialGrid && socialItems.length) {
       .map((word) => word[0])
       .join("")
       .toUpperCase();
+    if (item.photo) {
+      // A foto cobre as iniciais; se não carregar, é removida e elas voltam.
+      const photo = document.createElement("img");
+      photo.alt = "";
+      photo.loading = "lazy";
+      photo.referrerPolicy = "no-referrer";
+      photo.addEventListener("error", () => photo.remove());
+      photo.src = item.photo;
+      avatar.append(photo);
+    }
     const who = document.createElement("span");
     const name = document.createElement("strong");
     name.textContent = item.name;

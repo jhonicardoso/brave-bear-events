@@ -491,11 +491,22 @@ test("catálogo: nove categorias com imagens distintas", async ({ page }) => {
 test("prova social mostra os comentários reais do Google, sem imagens de cartões", async ({
   page,
 }) => {
+  // Foto de perfil substituída por um pixel, para o teste não depender do Google.
+  await page.route("https://lh3.googleusercontent.com/**", (route) =>
+    route.fulfill({
+      contentType: "image/gif",
+      body: Buffer.from(
+        "R0lGODlhAQABAIAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw==",
+        "base64",
+      ),
+    }),
+  );
   await page.goto("/");
   const section = page.locator("#depoimentos");
   await expect(section).toBeVisible();
   await expect(section.locator(".social-card")).toHaveCount(15);
-  await expect(section.locator("img")).toHaveCount(0);
+  await expect(section.locator(".social-avatar img")).toHaveCount(15);
+  await expect(section.locator("img")).toHaveCount(15);
   await expect(section.locator(".social-card em").first()).toHaveText("Google");
 });
 
